@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+  <span class="navbar-brand mx-3">Task Tracker</span>
+</nav>
+
+<div class="alert alert-success text-center m-3">Add & manage tasks</div>
+
+<div class="container">
+  <div class="card p-3">
+    <input id="task" class="form-control mb-2" placeholder="Enter task">
+    <button class="btn btn-primary" onclick="addTask()">Add</button>
+  </div>
+  <ul class="list-group mt-3" id="list"></ul>
+</div>
+
+<script>
+function addTask(){
+  let t=document.getElementById("task").value;
+  if(t=="")return;
+  let a=JSON.parse(localStorage.getItem("tasks"))||[];
+  a.push(t);
+  localStorage.setItem("tasks",JSON.stringify(a));
+  show();
+  document.getElementById("task").value="";
+}
+function show(){
+  let a=JSON.parse(localStorage.getItem("tasks"))||[];
+  list.innerHTML="";
+  a.forEach((t,i)=>{
+    list.innerHTML+=`<li class="list-group-item d-flex justify-content-between">
+    ${t}<button class="btn btn-danger btn-sm" onclick="del(${i})">X</button></li>`;
+  });
+}
+function del(i){
+  let a=JSON.parse(localStorage.getItem("tasks"));
+  a.splice(i,1);
+  localStorage.setItem("tasks",JSON.stringify(a));
+  show();
+}
+show();
+</script>
+
+</body>
+</html>
